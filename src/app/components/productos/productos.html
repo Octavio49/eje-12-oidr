@@ -1,0 +1,94 @@
+<div class="container">
+    <h1>Productos</h1>
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">Registro de productos</h5>
+            <form>
+                <input type="hidden" id="idProcuto" />
+                <div class="mb-3">
+                    <label for="nombre" class="form-label">Nombre</label>
+                    <input type="text" class="form-control" id="nombre" [(ngModel)]="producto.nombre" name="nombre"
+                        placeholder="Nombre" aria-describedby="nombreHelp">
+                </div>
+                <div class="mb-3">
+                    <label for="precio" class="form-label">Precio</label>
+                    <input type="number" class="form-control" id="precio" [(ngModel)]="producto.precio" name="precio"
+                        placeholder="Precio" aria-describedby="edadHelp">
+                </div>
+                <div>
+                    <label for="categoria" class="form-label">Categoria</label>
+                    <select class="form-select w-25" aria-label="Default select example"
+                        [(ngModel)]="producto.categoria" name="categoria">
+                        <option value="Bebida">Bebida</option>
+                        <option value="Comida">Comida</option>
+                        <option value="Limpieza">Limpieza</option>
+                    </select>
+                    <br>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn" [class.btn-success]="!enEdicion" [class.btn-warning]="enEdicion"
+                        (click)="guardar()">
+                        {{ enEdicion ? 'Actualizar' : 'Guardar' }}
+                    </button>
+                    @if(enEdicion){
+                    <button type="button" class="btn btn-secondary" (click)="limpiar()">
+                        Cancelar
+                    </button>
+                    }
+                </div>
+            </form>
+
+            <br>
+            <h2>Listado de productos</h2>
+            <table class="table table-hover table-striped table-bordered">
+                <thead>
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Precio</th>
+                        <th scope="col">Categoria</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (producto of productos; track producto.id){
+                    <tr>
+                        <th scope="row">{{ producto.id }}</th>
+                        <td>{{ producto.nombre }}</td>
+                        <td>{{ producto.precio }}</td>
+                        <td>{{ producto.categoria }}</td>
+                        <td>
+                            <button type="button" class="btn btn-primary btn-sm me-2"
+                                (click)="editar(producto)">Editar</button>
+                            <button type="button" class="btn btn-danger btn-sm"
+                                (click)="abrirModal(producto)">Eliminar</button>
+                        </td>
+                    </tr>
+                    }
+                    @if(productos.length === 0){
+                    <tr>
+                        <td colspan="4" class="text-center text-muted">No hay productos registrados.</td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="modal fade" id="modalEliminar" tabindex="-1" aria-labelledby="modalEliminar" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="modalEliminar">Confirmar acción</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        ¿Estás seguro de que deseas eliminar <strong>{{ productoSeleccionado?.nombre }}</strong>?
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn btn-danger" (click)="confirmarEliminar()">Eliminar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
