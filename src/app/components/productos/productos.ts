@@ -40,16 +40,22 @@ export class Productos {
       this.actualizar();
     } else {
       const producto = this.producto
-      if (producto.nombre.length < 3 || producto.precio <= 0) alert('Datos inválidos');
-      this.proServ.save(producto);
+      if (producto.nombre.length < 3 || producto.precio <= 0) {
+        alert('Datos inválidos');
+        return;
+      }
+      this.proServ.save({...this.producto});
     }
     this.limpiar();
   }
 
   actualizar() {
     const producto = this.producto
-    if (producto.nombre.length < 3 || producto.precio <= 0) alert('Datos inválidos');
-    this.proServ.update(producto);
+    if (producto.nombre.length < 3 || producto.precio <= 0) {
+      alert('Datos inválidos');
+      return;
+    }
+    this.proServ.update({...this.producto});
     this.limpiar();
   }
 
