@@ -39,13 +39,17 @@ export class Productos {
     if (this.enEdicion) {
       this.actualizar();
     } else {
-      this.proServ.save(this.producto);
+      const producto = this.producto
+      if (producto.nombre.length < 3 || producto.precio <= 0) alert('Datos inválidos');
+      this.proServ.save(producto);
     }
     this.limpiar();
   }
 
   actualizar() {
-    this.proServ.update(this.producto);
+    const producto = this.producto
+    if (producto.nombre.length < 3 || producto.precio <= 0) alert('Datos inválidos');
+    this.proServ.update(producto);
     this.limpiar();
   }
 
